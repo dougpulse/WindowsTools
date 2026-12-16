@@ -14,18 +14,18 @@ a as (
     values
 "
 
-$b = $a[1]
-$output += "      ('$b')
+$b = $a[1] -split "\t"
+$output += "      ('$($b -join "', '")')
 "
 
 for ($i = 2; $i -lt $l; $i++) {
-  $b = $a[$i]
-  $output += "    , ('$b')
+  $b = $a[$i] -split "\t"
+  $output += "    , ('$($b -join "', '")')
 "
 }
 
-$b = $a[0]
-$output += "  ) q ($b)
+$b = $a[0] -split "\t"
+$output += "  ) q ($($b -join ", "))
 )"
 # $output
 

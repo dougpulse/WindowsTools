@@ -103,34 +103,37 @@ Notepad++ runs the current SAVED version of the file.  So, to run what you see o
 #### Excel2CTE
 
 Creates a common table expression with hard-coded values based on a selection copied from Excel.
-- Install:  Right-click | Send To | Send To
-  - Because this is PowerShell, the properties of the resulting shortcut in `%appdata%\Microsoft\Windows\SendTo` may need to be massaged like in the hotkey option, below.
-- Usage:  
-  - Select a continuous region in Excel.  For the current version, this must be one column wide.
-  - Right-click | Send To | Excel2CTE
-  - Paste the results somewhere.
 
-Another option I like to use is to create a shortcut to this and assign a hot key.  For this example, I used A as the hotkey.
-- Install: 
-  - Create a shortcut (to anything)
-    - I put these in `%appdata%\Microsoft\Windows\Start Menu\Programs\ShortKeys`
-  - Edit the shortcut.
-    - On the Shortcut tab:
-      - Right-click | Properties
-      - Start in:  {the folder where this repo live}
-      - Target:  "C:\Program Files (x86)\PowerShell\7\pwsh.exe" .\Excel2CTE.ps1
-      - Shortcut Key:  Press the key you want to use.  (A)
-    - On the General tab:
-      - Give the shortcut an appropriate name.
-  - Log out and log in to make the shortkey work.
-- Usage:
-  - Select a continuous region in Excel.
-  - CTRL+ALT+A 
-  - Paste the results somewhere.
+Features:
+- Handles multiple columns.
+- Uses first row as headers.
+
+Limitations:
+- Selection in Excel (or other tools) should be a contiguous, rectangular area.
+- Headers should not contain spaces.
+- Data values containing special characters (especially ') are currently problematic.
+- Output values are all strings.
+
+Installation: 
+- Create a shortcut (to anything)
+  - I put these in `%appdata%\Microsoft\Windows\Start Menu\Programs\ShortKeys`
+- Edit the shortcut.
+  - On the Shortcut tab:
+    - Right-click | Properties
+    - Start in:  {the folder where this repo live}
+    - Target:  "C:\Program Files (x86)\PowerShell\7\pwsh.exe" .\Excel2CTE.ps1
+    - Shortcut Key:  Press the key you want to use.  (A)
+  - On the General tab:
+    - Give the shortcut an appropriate name.
+- Log out and log in to make the shortkey work.
+Usage:
+- Select a continuous region in Excel.
+- CTRL+ALT+A 
+- Paste the results somewhere.
 
 Generated SQL is compatible with SQL Server and Snowflake.  Not compatible with Oracle.
 
-This should also work against any data of the same shape copied from other apps, like an HTML table on a web site or the output grid in SSMS.
+This should also work against any data of the same shape copied from other apps, like an HTML table on a web site or the output grid in SSMS.  Row delimiter is CRLF, CR, or LF.  Column delimiter is TAB.
 
 #### Excel2-Table
 
