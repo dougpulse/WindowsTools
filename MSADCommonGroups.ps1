@@ -48,4 +48,11 @@ foreach ($u in $users) {
 }
 
 "$($userGroups.Length) groups in common:"
-$userGroups | Sort-Object
+# $userGroups | Sort-Object
+
+$g = @()
+
+foreach ($ug in $userGroups) {
+    $g += Get-ADGroup -filter "Name -eq '$ug'"
+}
+$g | Format-Table -Property Name,sAMAccountName,GroupCategory
