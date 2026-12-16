@@ -30,14 +30,14 @@ Produces the UNC path to the selected folder or file.  This is useful when commu
 
 #### CommandLineHere
 
-### CommandLineHere.bat
+##### CommandLineHere.bat
 
 Opens a Windows command line (cmd.exe) at the selected folder.
 - Install:  Right-click | Send To | Send To (see above)
 - Usage (preferred):  Select the folder you want to start at in the command line, right-click | Send To | CommandLineHere.
 - Usage (alternate):  Drag a folder onto this.
 
-### CommandLineHereAdmin.bat
+##### CommandLineHereAdmin.bat
 Same as CommandLineHere, but requests privilege elevation.
 
 #### LyncKillCTRLEnter.reg
@@ -99,6 +99,57 @@ Run code from Notepad++.  If we assume this program is stored at %USERPROFILE%\r
     %USERPROFILE%\repo\WindowsTools\NotepadRun.bat "$(FULL_CURRENT_PATH)"
 
 Notepad++ runs the current SAVED version of the file.  So, to run what you see on the screen, use CTRL+S then F5.
+
+#### Excel2CTE
+
+Creates a common table expression with hard-coded values based on a selection copied from Excel.
+- Install:  Right-click | Send To | Send To
+  - Because this is PowerShell, the properties of the resulting shortcut in `%appdata%\Microsoft\Windows\SendTo` may need to be massaged like in the hotkey option, below.
+- Usage:  
+  - Select a continuous region in Excel.  For the current version, this must be one column wide.
+  - Right-click | Send To | Excel2CTE
+  - Paste the results somewhere.
+
+Another option I like to use is to create a shortcut to this and assign a hot key.  For this example, I used A as the hotkey.
+- Install: 
+  - Create a shortcut (to anything)
+    - I put these in `%appdata%\Microsoft\Windows\Start Menu\Programs\ShortKeys`
+  - Edit the shortcut.
+    - On the Shortcut tab:
+      - Right-click | Properties
+      - Start in:  {the folder where this repo live}
+      - Target:  "C:\Program Files (x86)\PowerShell\7\pwsh.exe" .\Excel2CTE.ps1
+      - Shortcut Key:  Press the key you want to use.  (A)
+    - On the General tab:
+      - Give the shortcut an appropriate name.
+  - Log out and log in to make the shortkey work.
+- Usage:
+  - Select a continuous region in Excel.
+  - CTRL+ALT+A 
+  - Paste the results somewhere.
+
+Generated SQL is compatible with SQL Server and Snowflake.  Not compatible with Oracle.
+
+This should also work against any data of the same shape copied from other apps, like an HTML table on a web site or the output grid in SSMS.
+
+#### Excel2-Table
+
+Transforms data copied from a rectangular region in Excel into table syntax.
+
+- Install and use:  See Excel2CTE
+
+##### Excel2DokuwikiTable
+Output is compatile with Dokuwiki
+##### Excel2SimpleMachinesTable
+Output is compatile with SimpleMachines bulletin board.  This is what Cognoise uses.
+##### Excel2StackExchangeTable
+Output is compatile with StackExchange
+
+#### CheckMD5Sum
+- Install:  Right-click | Send To | Send To
+- Usage:
+  - Copy the hash to the clipboard
+  - Right-click on the file | Send To | CheckMD5Sum
 
 <br /><br />
 
