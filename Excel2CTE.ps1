@@ -14,15 +14,18 @@ a as (
     values
 "
 
-$output += "      ('$($a[1])')
+$b = $a[1]
+$output += "      ('$b')
 "
 
 for ($i = 2; $i -lt $l; $i++) {
-    $output += "    , ('$($a[$i])')
+  $b = $a[$i]
+  $output += "    , ('$b')
 "
 }
 
-$output += "  ) q ($($a[0]))
+$b = $a[0]
+$output += "  ) q ($b)
 )"
 # $output
 
